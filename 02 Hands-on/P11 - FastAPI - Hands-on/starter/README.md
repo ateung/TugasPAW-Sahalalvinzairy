@@ -49,3 +49,9 @@ Memasukkan `tiga` ke query integer menghasilkan status `422 Unprocessable Entity
 | SKS (`7`) | `body.sks` | `Input should be less than or equal to 6` |
 
 `PUT /matkul/{kode}` memperbarui mata kuliah yang ditemukan dan mengembalikan `404 Not Found` bila kode tidak ada.
+
+## Bagian 4 — CRUD dan integrasi Next.js
+
+Lima endpoint `/matkul` menggunakan list Python sebagai penyimpanan sementara: GET daftar (200), GET detail (200/404), POST (201/409), PUT (200/404), dan DELETE (204/404). CORS mengizinkan origin `http://localhost:3000`.
+
+Jalankan API dan starter P7 di dua terminal. Halaman P7 memuat daftar dari `GET /matkul` dan mengirim formulir ke `POST /matkul`. Jika FastAPI mengembalikan 422, `detail[].msg` ditampilkan di dekat field yang sesuai; jika berhasil, halaman menampilkan konfirmasi dan memperbarui daftar.

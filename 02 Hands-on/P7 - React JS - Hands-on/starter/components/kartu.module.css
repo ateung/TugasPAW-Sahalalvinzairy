@@ -1,1 +1,36 @@
-/* TODO 1.1: gaya .kartu: bingkai var(--utama), sudut 8px, padding, jarak bawah 12px, hover */
+.kartu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 16px;
+  border: 1px solid var(--utama);
+  border-radius: 8px;
+  background: white;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.kartu:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 10%);
+}
+
+.kartu h3,
+.kartu p {
+  margin: 0;
+}
+
+.kartu p {
+  color: #626273;
+  font-size: 0.9rem;
+}
+
+.sks {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f0edff;
+  color: var(--utama);
+  font-weight: 700;
+}

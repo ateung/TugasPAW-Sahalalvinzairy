@@ -1,6 +1,124 @@
-:root { --utama: hsl(252, 60%, 40%); }   /* ganti dengan warna dari NIM kalian (P3) */
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; padding: 24px; font-family: sans-serif; line-height: 1.6; }
-button { padding: 6px 14px; border-radius: 6px; border: 1px solid var(--utama); background: white; cursor: pointer; }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
-[role="alert"] { color: #8C1515; }
+:root {
+  --utama: hsl(252, 60%, 40%);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #f7f7fb;
+  color: #20202a;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  padding: 9px 16px;
+  border: 1px solid var(--utama);
+  border-radius: 6px;
+  background: var(--utama);
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.krs {
+  width: min(100%, 760px);
+  margin: 32px auto;
+}
+
+.krs header {
+  margin-bottom: 30px;
+}
+
+.krs h1,
+.krs h2 {
+  margin-top: 0;
+}
+
+.eyebrow {
+  margin-bottom: 4px;
+  color: var(--utama);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.daftar-matkul {
+  display: grid;
+  gap: 0;
+}
+
+.form-panel {
+  margin-top: 30px;
+  padding: 22px;
+  border: 1px solid #e0deea;
+  border-radius: 12px;
+  background: white;
+}
+
+.form-panel form {
+  display: grid;
+  gap: 8px;
+}
+
+.form-panel label {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.form-panel input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #c9c8d2;
+  border-radius: 6px;
+}
+
+.form-panel input:focus {
+  border-color: var(--utama);
+  outline: 2px solid rgb(91 64 163 / 18%);
+}
+
+.form-panel input[aria-invalid="true"] {
+  border-color: #a32121;
+}
+
+.form-panel button {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.pesan-error {
+  margin: 0;
+  color: #8c1515;
+}
+
+.pesan-sukses {
+  margin: 8px 0 0;
+  color: #176b36;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 16px;
+  }
+
+  .form-panel {
+    padding: 16px;
+  }
+}

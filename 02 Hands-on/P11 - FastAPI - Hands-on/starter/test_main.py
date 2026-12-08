@@ -123,6 +123,21 @@ class TestServerPertama(unittest.TestCase):
 
         self.assertEqual(response.status_code, 404)
 
+    def test_put_matkul_memperbarui_data(self) -> None:
+        response = self.client.put(
+            "/matkul/IF25-22014",
+            json={"kode": "IF25-22014", "nama": "Aplikasi Web", "sks": 4},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["nama"], "Aplikasi Web")
+
+    def test_delete_matkul_menghasilkan_204(self) -> None:
+        response = self.client.delete("/matkul/IF25-22014")
+
+        self.assertEqual(response.status_code, 204)
+        self.assertEqual(self.client.get("/matkul/IF25-22014").status_code, 404)
+
 
 if __name__ == "__main__":
     unittest.main()
