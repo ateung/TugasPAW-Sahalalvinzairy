@@ -22,6 +22,21 @@ class TestServerPertama(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Swagger UI", response.text)
 
+    def test_cors_mengizinkan_nextjs(self) -> None:
+        response = self.client.options(
+            "/",
+            headers={
+                "Origin": "http://localhost:3000",
+                "Access-Control-Request-Method": "GET",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.headers["access-control-allow-origin"],
+            "http://localhost:3000",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
