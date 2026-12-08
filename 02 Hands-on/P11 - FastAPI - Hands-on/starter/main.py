@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -11,6 +11,17 @@ app.add_middleware(
 )
 
 A = 7
+
+
+class MatkulIn(BaseModel):
+    kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
+    nama: str = Field(min_length=3)
+    sks: int = Field(ge=1, le=6)
+
+
+class MatkulOut(MatkulIn):
+    pass
+
 
 DATA: list[dict] = [
     {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
@@ -43,6 +54,32 @@ def detail_matkul(kode: str):
 @app.get("/halo/{nama}")
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}!"}
-# TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
-# TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
-# TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
+
+
+@app.post(
+    "/matkul",
+    response_model=MatkulOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def tambah_matkul(matkul: MatkulIn):
+    if any(item["kode"] == matkul.kode for item in DATA):
+        raise HTTPException(status_code=409, detail="Kode mata kuliah sudah ada")
+    DATA.append(matkul.model_dump())
+    return matkul
+
+
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, matkul: MatkulIn):
+    for index, item in enumerate(DATA):
+        if item["kode"] == kode:
+            if matkul.kode != kode:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Kode pada body harus sama dengan kode di URL",
+                )
+            DATA[index] = matkul.model_dump()
+            return DATA[index]
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+
+# TODO: DELETE /matkul/{kode} (204)

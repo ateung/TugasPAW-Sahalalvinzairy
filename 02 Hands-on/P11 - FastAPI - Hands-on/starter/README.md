@@ -34,3 +34,18 @@ Memasukkan `tiga` ke query integer menghasilkan status `422 Unprocessable Entity
   "pesan": "Halo, Sahal!"
 }
 ```
+
+## Bagian 3 — Request dan Response Model
+
+`MatkulIn` memvalidasi kode dengan pola `IF` + dua digit + `-` + lima digit, nama minimal tiga karakter, dan SKS 1–6. `MatkulOut` memakai aturan field yang sama untuk response.
+
+`POST /matkul` mengembalikan `201 Created`; kode duplikat mengembalikan `409 Conflict`. Empat body yang melanggar validasi menghasilkan `422`, dengan lokasi dan pesan:
+
+| Field | `loc` | `msg` |
+|---|---|---|
+| Kode (`salah`) | `body.kode` | `String should match pattern '^IF\\d{2}-\\d{5}$'` |
+| Nama (`AB`) | `body.nama` | `String should have at least 3 characters` |
+| SKS (`0`) | `body.sks` | `Input should be greater than or equal to 1` |
+| SKS (`7`) | `body.sks` | `Input should be less than or equal to 6` |
+
+`PUT /matkul/{kode}` memperbarui mata kuliah yang ditemukan dan mengembalikan `404 Not Found` bila kode tidak ada.

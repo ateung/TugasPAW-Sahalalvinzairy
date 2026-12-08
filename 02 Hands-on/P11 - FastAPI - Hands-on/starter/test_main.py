@@ -1,14 +1,25 @@
 import unittest
+from copy import deepcopy
 
 from fastapi.testclient import TestClient
 
-from main import app
+from main import DATA, app
+
+DATA_AWAL = [
+    {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
+    {"kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
+    {"kode": "IF25-21012", "nama": "Basis Data", "sks": 3},
+    {"kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
+]
 
 
 class TestServerPertama(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.client = TestClient(app)
+
+    def setUp(self) -> None:
+        DATA[:] = deepcopy(DATA_AWAL)
 
     def test_beranda(self) -> None:
         response = self.client.get("/")
@@ -69,6 +80,48 @@ class TestServerPertama(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {"pesan": "Halo, Sahal!"})
+
+    def test_post_matkul_201(self) -> None:
+        response = self.client.post(
+            "/matkul",
+            json={"kode": "IF25-99999", "nama": "Pemrograman Web", "sks": 3},
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json()["kode"], "IF25-99999")
+
+    def test_post_matkul_duplikat_409(self) -> None:
+        response = self.client.post(
+            "/matkul",
+            json={"kode": "IF25-22014", "nama": "Mata Kuliah Duplikat", "sks": 3},
+        )
+
+        self.assertEqual(response.status_code, 409)
+
+    def test_empat_body_tidak_valid_menghasilkan_422(self) -> None:
+        cases = [
+            ({"kode": "salah", "nama": "Nama Valid", "sks": 3}, "kode", "pattern"),
+            ({"kode": "IF25-12345", "nama": "AB", "sks": 3}, "nama", "at least 3"),
+            ({"kode": "IF25-12345", "nama": "Nama Valid", "sks": 0}, "sks", "greater than or equal to 1"),
+            ({"kode": "IF25-12345", "nama": "Nama Valid", "sks": 7}, "sks", "less than or equal to 6"),
+        ]
+
+        for body, field, expected_message in cases:
+            with self.subTest(field=field, expected_message=expected_message):
+                response = self.client.post("/matkul", json=body)
+                detail = response.json()["detail"][0]
+
+                self.assertEqual(response.status_code, 422)
+                self.assertEqual(detail["loc"], ["body", field])
+                self.assertIn(expected_message, detail["msg"])
+
+    def test_put_matkul_tidak_ada_menghasilkan_404(self) -> None:
+        response = self.client.put(
+            "/matkul/IF00-00000",
+            json={"kode": "IF00-00000", "nama": "Mata Kuliah Baru", "sks": 3},
+        )
+
+        self.assertEqual(response.status_code, 404)
 
 
 if __name__ == "__main__":
