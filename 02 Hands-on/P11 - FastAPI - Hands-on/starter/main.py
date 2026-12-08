@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -9,6 +9,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+A = 7
 
 DATA: list[dict] = [
     {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
@@ -21,8 +23,26 @@ DATA: list[dict] = [
 def beranda():
     return {"pesan": "API KRS berjalan"}
 
-# TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
-# TODO 2: GET /matkul/{kode}, 404 bila tidak ada
+@app.get("/matkul")
+def daftar_matkul(
+    sks: int | None = Query(default=None, ge=1, le=6),
+    batas: int = Query(default=5 + A, ge=1),
+):
+    hasil = DATA if sks is None else [matkul for matkul in DATA if matkul["sks"] == sks]
+    return hasil[:batas]
+
+
+@app.get("/matkul/{kode}")
+def detail_matkul(kode: str):
+    for matkul in DATA:
+        if matkul["kode"] == kode:
+            return matkul
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}!"}
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
