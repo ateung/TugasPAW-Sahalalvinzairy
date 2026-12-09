@@ -1,0 +1,76 @@
+.formulir {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 480px;
+}
+
+.formulir label {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.formulir input,
+.formulir select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.formulir [role='alert'] {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+.formulir button {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: 0.6rem 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: #1f2328;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.saran-ai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.formulir .saran-ai button {
+  margin-top: 0.5rem;
+}
+
+.formulir .saran-ai .tombol-batal {
+  background: #5b6470;
+}
+
+.status-ai,
+.hasil-ai {
+  margin: 0.25rem 0;
+  font-size: 0.92rem;
+}
+
+.galat-ai {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+.hasil-ai {
+  padding: 0.75rem;
+  border-left: 3px solid #176b87;
+  background: #eef5f9;
+}
+
+@media (max-width: 480px) {
+  .formulir button {
+    align-self: stretch;
+  }
+}
