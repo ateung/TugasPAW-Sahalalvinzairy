@@ -10,15 +10,20 @@ INSERT INTO mahasiswa (nim, nama)
 VALUES ('124140167', 'Sahal Alvin Zairy')
 ON CONFLICT (nim) DO NOTHING;
 
+-- Kecerdasan Buatan belum ada di seed.sql, jadi tambahkan jika belum tersedia.
+INSERT INTO matkul (kode, nama, sks)
+VALUES ('IF25-21030', 'Kecerdasan Buatan', 3)
+ON CONFLICT (kode) DO NOTHING;
+
 -- Ambil tiga mata kuliah semester 3:
+-- IF25-21030 Kecerdasan Buatan
+-- IF25-21020 Jaringan Komputer
 -- IF25-22014 Pengembangan Aplikasi Web
--- IF25-22017 Pengembangan Aplikasi Mobile
--- IF25-21012 Basis Data
 INSERT INTO krs (mahasiswa_id, matkul_id, semester)
 SELECT mahasiswa.id, matkul.id, 3
 FROM mahasiswa
 JOIN matkul
-  ON matkul.kode IN ('IF25-22014', 'IF25-22017', 'IF25-21012')
+  ON matkul.kode IN ('IF25-21030', 'IF25-21020', 'IF25-22014')
 WHERE mahasiswa.nim = '124140167'
 ON CONFLICT (mahasiswa_id, matkul_id, semester) DO NOTHING;
 
