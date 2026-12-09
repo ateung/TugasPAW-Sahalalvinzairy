@@ -1,3 +1,4 @@
+import asyncio
 import os
 from typing import Literal
 
@@ -16,6 +17,7 @@ BATAS_MAKSIMAL = 4000 + 100 * 7  # A = digit terakhir NIM 124140167.
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1").rstrip("/")
 LLM_MODEL = os.environ.get("LLM_MODEL", "llama3.2")
 LLM_API_KEY = os.environ.get("LLM_API_KEY")
+LLM_MOCK_DELAY_SECONDS = max(0.0, min(float(os.environ.get("LLM_MOCK_DELAY_SECONDS", "0")), 30.0))
 
 
 class TeksIn(BaseModel):
@@ -30,6 +32,8 @@ class Ringkasan(BaseModel):
 @app.post("/ringkas", response_model=Ringkasan)
 async def ringkas(body: TeksIn):
     if MODE == "tiruan":
+        if LLM_MOCK_DELAY_SECONDS:
+            await asyncio.sleep(LLM_MOCK_DELAY_SECONDS)
         return Ringkasan(
             poin=["Pengumuman diringkas dalam mode tiruan."],
             kategori="akademik",
